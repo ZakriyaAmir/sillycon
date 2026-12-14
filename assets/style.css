@@ -68,6 +68,16 @@ footer.site a{color:var(--muted);margin-right:14px}footer.site a:hover{color:var
 .game .icon-wrap img{width:180px;height:180px;border-radius:22%;box-shadow:0 10px 30px rgba(0,0,0,.35);object-fit:cover}
 @media (max-width:640px){.game.feature{grid-template-columns:1fr}.game .icon-wrap img{max-height:none}}
 
+/* Our games: responsive grid, up to 3 cards per row; fewer cards stretch to fill the row */
+#games .games{display:flex;flex-wrap:wrap;gap:20px}
+#games .games>.game{flex:1 1 calc((100% - 40px)/3);min-width:0;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start}
+#games .game .icon-wrap{padding:22px 16px 12px}
+#games .game .icon-wrap img{width:140px;height:140px}
+#games .game .body{padding:12px 20px 22px}
+#games .game h3{font-size:1.35rem}
+@media (max-width:860px){#games .games>.game{flex-basis:calc((100% - 20px)/2)}}
+@media (max-width:560px){#games .games>.game{flex-basis:100%}#games .game .icon-wrap img{width:150px;height:150px}}
+
 /* Animated star mascot */
 .hero{position:relative;overflow:hidden}
 .star-stage{--s:290px;position:relative;height:calc(var(--s) + 22px);max-width:900px;margin:-18px auto 14px}
