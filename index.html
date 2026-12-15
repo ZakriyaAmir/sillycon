@@ -67,29 +67,6 @@
 <a class="btn" href="#games">See our games</a><a class="btn alt" href="#contact">Get in touch</a>
 </div></section>
 
-<section id="showcase" class="showcase" aria-label="Game screenshots"><div class="sc-bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
-<h2 class="sec">Screenshots</h2>
-<p class="lead">A peek inside our games, straight from real gameplay.</p>
-<div class="cf" id="cf" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Game screenshots carousel">
-<button class="cf-btn cf-prev" type="button" aria-label="Previous screenshot">&#8249;</button>
-<div class="cf-stage" aria-live="off">
-<figure class="cf-slide" data-game="tc" data-label="Tall Crawl" role="group" aria-roledescription="slide" aria-label="1 of 10: Tall Crawl"><div class="phone"><img src="assets/screens/tc-climb.webp" alt="Tall Crawl gameplay: the spider waiting to climb, with the Touch to Climb prompt" width="600" height="1067" decoding="async"></div><figcaption class="lbl">Tall Crawl</figcaption></figure>
-<figure class="cf-slide" data-game="ww" data-label="WordWise Solitaire" role="group" aria-roledescription="slide" aria-label="2 of 10: WordWise Solitaire"><div class="phone"><img src="assets/screens/ww-gameplay-1.webp" alt="WordWise Solitaire gameplay: sorting word cards onto Furniture, Dragon and Book topics at level 47" width="600" height="1333" decoding="async"></div><figcaption class="lbl">WordWise Solitaire</figcaption></figure>
-<figure class="cf-slide" data-game="tc" data-label="Tall Crawl" role="group" aria-roledescription="slide" aria-label="3 of 10: Tall Crawl"><div class="phone"><img src="assets/screens/tc-menu.webp" alt="Tall Crawl main menu with Play, Skins and Shop buttons" width="600" height="1067" decoding="async"></div><figcaption class="lbl">Tall Crawl</figcaption></figure>
-<figure class="cf-slide" data-game="ww" data-label="WordWise Solitaire" role="group" aria-roledescription="slide" aria-label="4 of 10: WordWise Solitaire"><div class="phone"><img data-src="assets/screens/ww-menu.webp" alt="WordWise Solitaire main menu with the Play button" width="600" height="1333" decoding="async"></div><figcaption class="lbl">WordWise Solitaire</figcaption></figure>
-<figure class="cf-slide" data-game="tc" data-label="Tall Crawl" role="group" aria-roledescription="slide" aria-label="5 of 10: Tall Crawl"><div class="phone"><img data-src="assets/screens/tc-game-over.webp" alt="Tall Crawl game over screen showing distance climbed and coins earned" width="600" height="1067" decoding="async"></div><figcaption class="lbl">Tall Crawl</figcaption></figure>
-<figure class="cf-slide" data-game="ww" data-label="WordWise Solitaire" role="group" aria-roledescription="slide" aria-label="6 of 10: WordWise Solitaire"><div class="phone"><img data-src="assets/screens/ww-gameplay-2.webp" alt="WordWise Solitaire gameplay: word cards stacked on topic cards" width="600" height="1333" decoding="async"></div><figcaption class="lbl">WordWise Solitaire</figcaption></figure>
-<figure class="cf-slide" data-game="tc" data-label="Tall Crawl" role="group" aria-roledescription="slide" aria-label="7 of 10: Tall Crawl"><div class="phone"><img data-src="assets/screens/tc-daily.webp" alt="Tall Crawl daily rewards screen" width="600" height="1067" decoding="async"></div><figcaption class="lbl">Tall Crawl</figcaption></figure>
-<figure class="cf-slide" data-game="ww" data-label="WordWise Solitaire" role="group" aria-roledescription="slide" aria-label="8 of 10: WordWise Solitaire"><div class="phone"><img data-src="assets/screens/ww-levels.webp" alt="WordWise Solitaire level select with stars for each level" width="600" height="1333" decoding="async"></div><figcaption class="lbl">WordWise Solitaire</figcaption></figure>
-<figure class="cf-slide" data-game="tc" data-label="Tall Crawl" role="group" aria-roledescription="slide" aria-label="9 of 10: Tall Crawl"><div class="phone"><img data-src="assets/screens/tc-revive.webp" alt="Tall Crawl keep climbing revive screen" width="600" height="1067" decoding="async"></div><figcaption class="lbl">Tall Crawl</figcaption></figure>
-<figure class="cf-slide" data-game="ww" data-label="WordWise Solitaire" role="group" aria-roledescription="slide" aria-label="10 of 10: WordWise Solitaire"><div class="phone"><img src="assets/screens/ww-level-complete.webp" alt="WordWise Solitaire level complete screen with three stars" width="600" height="1333" decoding="async"></div><figcaption class="lbl">WordWise Solitaire</figcaption></figure>
-</div>
-<button class="cf-btn cf-next" type="button" aria-label="Next screenshot">&#8250;</button>
-</div>
-<div class="cf-dots" role="tablist" aria-label="Choose a screenshot"></div>
-<p class="cf-live" aria-live="polite"></p>
-</div></section>
-
 <section><div class="wrap">
 <h2 class="sec">What we do</h2>
 <p class="lead">Quick to learn, satisfying to master, and free to play.</p>
@@ -252,57 +229,5 @@ M.addEventListener('click',jump);M.addEventListener('keydown',e=>{if(e.key==='En
  requestAnimationFrame(loop)})()})();
 </script>
 
-<script>
-(()=>{const cf=document.getElementById('cf');if(!cf)return;
-const stage=cf.querySelector('.cf-stage'),slides=[...stage.querySelectorAll('.cf-slide')],dotsBox=cf.parentElement.querySelector('.cf-dots'),live=cf.parentElement.querySelector('.cf-live');
-const N=slides.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=4500;
-let active=0,timer=null,hover=false,focusIn=false,visible=true;
-const dots=slides.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='cf-dot';b.setAttribute('role','tab');b.setAttribute('aria-label','Show screenshot '+(i+1)+': '+s.dataset.label);b.innerHTML='<span class="fill" aria-hidden="true"></span>';b.addEventListener('click',()=>{go(i);restart()});dotsBox.appendChild(b);return b});
-function layout(){const w=slides[0].offsetWidth,mobile=cf.clientWidth<620,sp=w*(mobile?.62:.78);
- slides.forEach((s,i)=>{let o=i-active;if(o>N/2)o-=N;if(o<-N/2)o+=N;const a=Math.abs(o),hide=a>(mobile?1:2);
-  let t;
-  if(o===0)t='translate3d(-50%,-50%,120px) rotateY(0deg) scale(1.06)';
-  else t='translate3d(calc(-50% + '+(o*sp).toFixed(1)+'px),-50%,'+(-140*Math.min(a,3))+'px) rotateY('+(-Math.sign(o)*(mobile?28:38))+'deg) scale('+(a===1?.84:.68)+')';
-  s.style.transform=t;s.style.opacity=hide?0:(o===0?1:(a===1?.78:.45));s.style.filter=o===0?'none':'blur('+(a===1?1.2:2.4)+'px) brightness(.75)';
-  s.style.zIndex=String(10-a);s.style.pointerEvents=hide?'none':'auto';
-  s.classList.toggle('is-active',o===0);s.setAttribute('aria-hidden',o===0?'false':'true')});
- dots.forEach((d,i)=>d.setAttribute('aria-selected',i===active?'true':'false'));
- const d=dots[active],f=d.querySelector('.fill');f.style.animation='none';void f.offsetWidth;f.style.animation='';
- if(live)live.textContent=slides[active].dataset.label+', screenshot '+(active+1)+' of '+N}
-function go(i){active=(i+N)%N;layout()}
-function next(){go(active+1)}function prev(){go(active-1)}
-function stop(){if(timer){clearInterval(timer);timer=null}}
-function start(){stop();if(reduce||hover||focusIn||!visible||document.hidden){cf.classList.add('paused');return}cf.classList.remove('paused');timer=setInterval(next,DUR)}
-function restart(){start()}
-cf.querySelector('.cf-prev').addEventListener('click',()=>{prev();restart()});
-cf.querySelector('.cf-next').addEventListener('click',()=>{next();restart()});
-slides.forEach((s,i)=>s.addEventListener('click',()=>{if(i!==active){go(i);restart()}}));
-cf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){next();restart();e.preventDefault()}else if(e.key==='ArrowLeft'){prev();restart();e.preventDefault()}});
-cf.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hover=true;stop();cf.classList.add('paused')}});
-cf.addEventListener('pointerleave',e=>{hover=false;start()});
-cf.addEventListener('focusin',()=>{focusIn=true;stop();cf.classList.add('paused')});
-cf.addEventListener('focusout',e=>{if(!cf.contains(e.relatedTarget)){focusIn=false;start()}});
-document.addEventListener('visibilitychange',start);
-/* swipe */
-let sx=0,sy=0,swiping=false,pid=null;
-stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;sx=e.clientX;sy=e.clientY;swiping=true;pid=e.pointerId;stop();cf.classList.add('paused')});
-stage.addEventListener('pointerup',e=>{if(!swiping||e.pointerId!==pid)return;swiping=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}start()});
-stage.addEventListener('pointercancel',()=>{swiping=false;start()});
-/* hover tilt on the active slide (desktop) */
-if(!reduce&&matchMedia('(hover: hover)').matches){stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const s=slides[active],p=s.querySelector('.phone'),r=s.getBoundingClientRect();
-  if(e.clientX<r.left-20||e.clientX>r.right+20||e.clientY<r.top-20||e.clientY>r.bottom+20){p.style.transform='';return}
-  const x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;p.style.transform='rotateY('+(x*16).toFixed(2)+'deg) rotateX('+(-y*12).toFixed(2)+'deg)'});
- stage.addEventListener('pointerleave',()=>{slides.forEach(s=>s.querySelector('.phone').style.transform='')})}
-addEventListener('resize',layout,{passive:true});
-cf.style.setProperty('--dur',DUR+'ms');
-/* lazy-load: images load when the section is near */
-const sec=cf.closest('.showcase');if(!reduce)sec.classList.add('reveal');
-const loadAll=()=>stage.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){loadAll();visible=true;sec.classList.add('in');start();io.disconnect()}})},{rootMargin:'300px'});io.observe(sec);
- const vo=new IntersectionObserver(es=>{es.forEach(en=>{visible=en.isIntersecting;if(sec.classList.contains('in'))start()})},{threshold:.15});vo.observe(sec)}
-else{loadAll();sec.classList.add('in')}
-layout();
-})();
-</script>
 </body>
 </html>
