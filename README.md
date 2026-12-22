@@ -15,7 +15,7 @@ Live: https://zakriyaamir.github.io/sillycon/
 Plain static HTML/CSS served by GitHub Pages from `main` / root. No build step.
 
 ## Adding a game
-In `index.html`, copy one `<article class="game">` block inside the Games section, change the image, tags, title and text, and add the Google Play link when it's live.
+In `index.html`, copy one `<article class="game">` block inside the Games section, change the image, tags, title and text, and add the Google Play link when it's live. Tall Crawl and WordWise Solitaire are live on Google Play.
 
 ## Editing shared header/footer
 The header and footer are repeated in each HTML file. Update all pages when changing navigation.
