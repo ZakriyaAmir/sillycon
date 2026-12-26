@@ -80,8 +80,8 @@ footer.site a{color:var(--muted);margin-right:14px}footer.site a:hover{color:var
 #games .game .icon-wrap img{width:140px;height:140px}
 #games .game .body{padding:12px 20px 22px}
 #games .game h3{font-size:1.35rem}
-#games .game .body p:last-child{margin-bottom:0}
-#games .game .btn{max-width:100%}
+#games .game .body p:last-child{margin-bottom:0;display:flex;flex-wrap:wrap;gap:16px 10px;align-items:center}
+#games .game .btn{max-width:100%;margin:0}
 @media (max-width:860px){#games .games>.game{flex-basis:calc((100% - 20px)/2)}}
 @media (max-width:560px){#games .games>.game{flex-basis:100%}#games .game .icon-wrap img{width:150px;height:150px}}
 
